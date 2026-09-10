@@ -1,5 +1,5 @@
 ---
-title: "¡Este sitio!"
+title: "¡Esta página!"
 rank: 2
 size: medium
 description: "Mi sitio web personal. Un sitio estático simple y rápido que sirve como mi portafolio digital y blog."

@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+    const posts = await getCollection("posts");
+
+    return posts.map((post: CollectionEntry<"posts">) => {
+        const [lang] = post.slug.split("/");
+
+        return {
+            params: {
+                slug: post.slug,
+            },
+            props: { post, lang },
+        };
+    });
+}
+
+type Props = {
+    post: CollectionEntry<"posts">;
+    lang: string;
+};
+
+const { post, lang } = Astro.props;
+const { Content } = await post.render();
+
+const locale = lang === "es" ? "es-ES" : "en-US";
+---
+
+<BaseLayout title={post.data.title} pageHeader={post.data.title} lang={lang}>
+    <time datetime={post.data.date.toISOString()}>
+        {
+            post.data.date.toLocaleDateString(locale, {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+            })
+        }
+    </time>
+    <Content />
+</BaseLayout>
+<style>
+    time {
+        display: block;
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        color: var(--sol-dark);
+    }
+</style>

@@ -7,15 +7,15 @@ import { Clock4 } from "lucide-astro";
 
 <BaseLayout title="Acerca de" pageHeader="Acerca de mí" lang="es">
     <p>
-        ¡Hola! Soy Marco Antonio y soy estudiante de último año de Ingeniería
-        Informática en la <a href="https://ucm.es"
+        ¡Hola! Soy Marco Antonio y me gradué hace poco en Ingeniería
+        Informática por la <a href="https://ucm.es"
             >Universidad Complutense de Madrid</a
-        >, España. Por esa razón actualmente vivo en Madrid (<span
+        >, España. Actualmente vivo en Las Palmas de Gran Canaria (<span
             class="time-tooltip"
-            title="Hora actual en Madrid"
+            title="Hora actual en Las Palmas de Gran Canaria"
         >
             <Clock4 size={15} />
-            <span id="madrid-time">--:--</span></span
+            <span id="local-time">--:--</span></span
         > ).
     </p>
     <p>
@@ -52,7 +52,7 @@ import { Clock4 } from "lucide-astro";
         <tr>
             <th class="bg-cyan">Lenguajes</th>
             <td colspan="2"
-                ><u>Java</u>, <u>Go</u>, Python, Javascript, Typescript, OCaml,
+                ><u>Java</u>, <u>Go</u>, Python, Javascript, Typescript, OCaml, Odin,
                 Zig</td
             >
         </tr>
@@ -128,19 +128,19 @@ import { Clock4 } from "lucide-astro";
 </style>
 
 <script>
-    function updateMadridTime() {
+    function updateLocalTime() {
         const now = new Date();
-        const madridTime = now.toLocaleTimeString("es-ES", {
-            timeZone: "Europe/Madrid",
+        const localTime = now.toLocaleTimeString("es-ES", {
+            timeZone: "Atlantic/Canary",
             hour: "2-digit",
             minute: "2-digit",
         });
-        const timeElement = document.getElementById("madrid-time");
+        const timeElement = document.getElementById("local-time");
         if (timeElement) {
-            timeElement.textContent = madridTime;
+            timeElement.textContent = localTime;
         }
     }
 
-    updateMadridTime();
-    setInterval(updateMadridTime, 1000);
+    updateLocalTime();
+    setInterval(updateLocalTime, 1000);
 </script>

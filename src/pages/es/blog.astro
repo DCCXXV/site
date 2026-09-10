@@ -1,7 +1,94 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+
+const posts = await getCollection("posts", ({ id }) => {
+    return id.startsWith("es/");
+});
+const sortedPosts = posts.sort(
+    (a: CollectionEntry<"posts">, b: CollectionEntry<"posts">) =>
+        b.data.date.valueOf() - a.data.date.valueOf(),
+);
 ---
 
 <BaseLayout title="Blog" pageHeader="Blog" lang="es">
-    <p>No hay nada aquí todavía :^)</p>
+    Notas sobre cosas que construyo y aprendo :^)
+    <div class="posts-list">
+        {
+            sortedPosts.map((post) => (
+                <article class="post-card">
+                    <a href={`/blog/${post.slug}`}>
+                        <h2>{post.data.title}</h2>
+                    </a>
+                    <time datetime={post.data.date.toISOString()}>
+                        {post.data.date.toLocaleDateString("es-ES", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                        })}
+                    </time>
+                    {post.data.thumbnail && (
+                        <a href={`/blog/${post.slug}`} class="thumbnail">
+                            <img
+                                src={post.data.thumbnail}
+                                alt={post.data.thumbnailAlt ?? post.data.title}
+                            />
+                        </a>
+                    )}
+                    {post.data.tags && (
+                        <div class="tags">
+                            {post.data.tags.map((tag) => (
+                                <span class="tag">{tag}</span>
+                            ))}
+                        </div>
+                    )}
+                </article>
+            ))
+        }
+    </div>
 </BaseLayout>
+<style>
+    h2 {
+        margin-bottom: 0.5rem;
+    }
+
+    a {
+        color: var(--sol-dark) !important;
+    }
+
+    .post-card {
+        position: relative;
+        padding: 1rem;
+        margin-top: 0.5rem;
+        background-color: var(--sol-metal);
+        border: 1px solid var(--sol-dark);
+    }
+
+    time {
+        font-size: 0.85rem;
+        color: var(--sol-dark);
+    }
+
+    .thumbnail {
+        display: block;
+        margin-top: 0.75rem;
+    }
+
+    .thumbnail img {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--sol-dark);
+    }
+
+    .tags {
+        margin-top: 1rem;
+    }
+
+    .tag {
+        padding: 0.25rem 0.5rem;
+        margin-right: 5px;
+        color: var(--sol-dark);
+        border: 1px dashed var(--sol-dark);
+    }
+</style>
