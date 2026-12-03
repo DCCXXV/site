@@ -1,6 +1,6 @@
 ---
 title: "This site!"
-rank: 2
+rank: 7
 size: medium
 description: "My personal website. A simple, fast static site serving as my digital portfolio and blog."
 tags: ["Web", "Astro"]

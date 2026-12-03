@@ -5,7 +5,7 @@
         </div>
         <div id="input-line">
             <span>guest@dccxxv.dev:~$</span>
-            <input type="text" id="terminal-input" autofocus />
+            <input type="text" id="terminal-input" />
         </div>
     </div>
 </section>
@@ -88,6 +88,10 @@ Or visit my GitHub for more: https://github.com/DCCXXV`,
     const input = document.getElementById(
         "terminal-input",
     )! as HTMLInputElement;
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+        input.focus({ preventScroll: true });
+    }
 
     terminal.addEventListener("click", () => input.focus());
 

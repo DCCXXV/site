@@ -8,6 +8,8 @@ const projects = defineCollection({
         url: z.string().optional(),
         rank: z.number(),
         size: z.enum(["small", "medium", "large"]),
+        thumbnail: z.string().optional(),
+        thumbnailAlt: z.string().optional(),
         tags: z.array(z.string()).optional(),
     }),
 });

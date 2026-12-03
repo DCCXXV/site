@@ -1,7 +1,9 @@
 ---
 title: "flores"
-rank: 3
+rank: 8
 size: small
+thumbnail: "/images/projects/flores.png"
+thumbnailAlt: "El salvapantallas en funcionamiento (flores -f rose,daisy,sunflower,lavander)"
 description: "Un pequeño salvapantallas para la terminal que muestra flores creciendo. Inspirado en cbonsai y cmatrix."
 tags: ["Go", "CLI", "tcell"]
 ---

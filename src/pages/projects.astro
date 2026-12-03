@@ -26,6 +26,14 @@ const sortedProjects = projects.sort(
                         <h2>{project.data.title}</h2>
                     </a>
                     <p class="description">{project.data.description}</p>
+                    {project.data.thumbnail && (
+                        <a href={`/projects/${project.slug}`} class="thumbnail">
+                            <img
+                                src={project.data.thumbnail}
+                                alt={project.data.thumbnailAlt ?? project.data.title}
+                            />
+                        </a>
+                    )}
                     {project.data.tags && (
                         <div class="tags">
                             {project.data.tags.map((tag) => (
@@ -76,6 +84,17 @@ const sortedProjects = projects.sort(
         padding: 0.15rem 0.4rem;
         background-color: var(--sol-metal);
         color: var(--sol-dark);
+    }
+
+    .thumbnail {
+        display: block;
+        margin-top: 0.75rem;
+    }
+
+    .thumbnail img {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--sol-dark);
     }
 
     .tags {

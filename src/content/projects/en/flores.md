@@ -1,7 +1,9 @@
 ---
 title: "flores"
-rank: 3
+rank: 8
 size: small
+thumbnail: "/images/projects/flores.png"
+thumbnailAlt: "The screensaver running (flores -f rose,daisy,sunflower,lavander)"
 description: "A simple terminal screensaver that prints flowers growing. Inspired by cbonsai and cmatrix."
 tags: ["Go", "CLI", "ASCII", "tcell"]
 ---

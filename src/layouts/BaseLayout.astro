@@ -94,52 +94,6 @@ const { title, pageHeader, lang = "en" } = Astro.props;
         padding: 0.5rem;
     }
 
-    #text :global(.tabbed-images) {
-        margin: 1rem 0;
-    }
-
-    #text :global(.tabs) {
-        display: flex;
-        gap: 4px;
-        margin-bottom: 4px;
-        flex-wrap: wrap;
-    }
-
-    #text :global(.tab) {
-        background-color: var(--sol-pink);
-        border: 4px double var(--sol-dark);
-        padding: 0.15rem 1rem;
-        cursor: pointer;
-        font-family: inherit;
-        font-size: inherit;
-        color: var(--sol-dark);
-        transition: opacity 0.2s;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-    }
-
-    #text :global(.tab.active) {
-        opacity: 1;
-        font-weight: bold;
-    }
-
-    #text :global(.tab:not(.active)) {
-        background-color: var(--sol-metal);
-    }
-
-    #text :global(.tab-filename) {
-        display: inline;
-    }
-
-    #text :global(.tab-panel) {
-        display: none;
-    }
-
-    #text :global(.tab-panel.active) {
-        display: block;
-    }
-
     #text :global(.glightbox) {
         cursor: pointer;
         display: block;
@@ -174,34 +128,6 @@ const { title, pageHeader, lang = "en" } = Astro.props;
     import GLightbox from "glightbox";
 
     document.addEventListener("astro:page-load", () => {
-        const tabbedContainers = document.querySelectorAll(".tabbed-images");
-
-        tabbedContainers.forEach((container) => {
-            const tabs = container.querySelectorAll(".tab");
-            const panels = container.querySelectorAll(".tab-panel");
-
-            tabs.forEach((tab) => {
-                tab.addEventListener("click", () => {
-                    const index = tab.getAttribute("data-index");
-
-                    container
-                        .querySelectorAll(".tab")
-                        .forEach((t) => t.classList.remove("active"));
-                    container
-                        .querySelectorAll(".tab-panel")
-                        .forEach((p) => p.classList.remove("active"));
-
-                    tab.classList.add("active");
-                    const panel = container.querySelector(
-                        `[data-panel="${index}"]`,
-                    );
-                    if (panel) {
-                        panel.classList.add("active");
-                    }
-                });
-            });
-        });
-
         const lightbox = GLightbox({
             selector: ".glightbox",
             touchNavigation: true,
